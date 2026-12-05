@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clickforge"
+version = "0.1.0"
+description = "Automated Harbor v0.25.x coding task factory on pallets/click 8.5.1"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+  { name = "Farhan Mallik" },
+  { name = "Ankit Maurya" },
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+clickforge = "clickforge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["clickforge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
